@@ -32,6 +32,14 @@ def test_exact_pinyin_match_returns_only_exact_word():
     assert words_for("zuo bian") == ["左边"]
 
 
+def test_fire_and_asia_have_exact_dictionary_matches():
+    for query in ("火", "huǒ", "huo", "fire"):
+        assert words_for(query) == ["火"]
+
+    for query in ("亚洲", "亞洲", "yǎ zhōu", "ya zhou", "Asia"):
+        assert words_for(query) == ["亚洲"]
+
+
 def test_new_daily_use_word_returns_a_dictionary_entry():
     result = mandarin_app.search_entries("產品")
 

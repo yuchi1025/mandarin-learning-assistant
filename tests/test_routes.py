@@ -362,6 +362,24 @@ def test_bank_uses_one_pronunciation_in_both_scripts_and_examples():
         assert "yín háng" in response_text
 
 
+def test_search_renders_word_and_example_pinyin():
+    client = mandarin_app.app.test_client()
+    cases = (
+        ("便宜", "pián yí", "zhè gè píng guǒ hěn pián yí。"),
+        ("認識", "rèn shì", "wǒ rèn shì tā。"),
+        ("亞洲", "yǎ zhōu", "wǒ zhù zài yǎ zhōu。"),
+        ("火", "huǒ", "huǒ yǐ jīng miè le。"),
+    )
+
+    for query, pinyin, example_pinyin in cases:
+        response = client.post("/", data={"form_type": "search", "query": query})
+        response_text = response.get_data(as_text=True)
+
+        assert response.status_code == 200
+        assert f"<span>{pinyin}</span>" in response_text
+        assert f'<span class="example-pinyin">{example_pinyin}</span>' in response_text
+
+
 def test_taiwan_pronunciation_is_used_for_rest_and_examples():
     entry = mandarin_app.DICTIONARY_ENTRIES_BY_WORD["休息"]
 

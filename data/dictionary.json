@@ -914,7 +914,7 @@
   {
     "word": "认识",
     "traditional": "認識",
-    "pinyin": "rèn shí",
+    "pinyin": "rèn shì",
     "english": "to know; to recognize",
     "part_of_speech": "verb",
     "explanation": "Knowing a person or recognizing something.",
@@ -1430,7 +1430,7 @@
   {
     "word": "便宜",
     "traditional": "便宜",
-    "pinyin": "pián yi",
+    "pinyin": "pián yí",
     "english": "cheap; inexpensive",
     "part_of_speech": "adjective",
     "explanation": "Costing little money.",
@@ -2193,6 +2193,18 @@
     "examples": [
       "我们几点去机场？ (What time are we going to the airport?)",
       "机场离这里很远。 (The airport is far from here.)"
+    ]
+  },
+  {
+    "word": "火",
+    "traditional": "火",
+    "pinyin": "huǒ",
+    "english": "fire",
+    "part_of_speech": "noun",
+    "explanation": "Flames from something that is burning.",
+    "examples": [
+      "我们坐在火旁边。 (We sat by the fire.)",
+      "火已经灭了。 (The fire has gone out.)"
     ]
   },
   {
@@ -3477,6 +3489,18 @@
     "examples": [
       "这个城市很方便。 (This city is very convenient.)",
       "我想去不同的城市看看。 (I want to visit different cities.)"
+    ]
+  },
+  {
+    "word": "亚洲",
+    "traditional": "亞洲",
+    "pinyin": "yǎ zhōu",
+    "english": "Asia",
+    "part_of_speech": "noun",
+    "explanation": "The name of a continent.",
+    "examples": [
+      "我住在亚洲。 (I live in Asia.)",
+      "亚洲有很多国家。 (There are many countries in Asia.)"
     ]
   },
   {

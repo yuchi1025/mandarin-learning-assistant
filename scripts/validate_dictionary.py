@@ -18,6 +18,9 @@ REQUIRED_FIELDS = [
     "examples",
 ]
 PINYIN_WORD_OVERRIDES = {
+    "便宜": "pián yí",
+    "认识": "rèn shì",
+    "亚洲": "yǎ zhōu",
     "记得": "jì dé",
     "日期": "rì qí",
     "星期": "xīng qí",

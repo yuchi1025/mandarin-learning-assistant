@@ -10,6 +10,9 @@ DICTIONARY_PATH = Path(__file__).resolve().parent.parent / "data" / "dictionary.
 ALIASES_PATH = Path(__file__).resolve().parent.parent / "data" / "dictionary_aliases.json"
 EXPECTED_FIELDS = ["word", "traditional", "pinyin", "english", "part_of_speech", "explanation", "examples"]
 PINYIN_WORD_OVERRIDES = {
+    "便宜": "pián yí",
+    "认识": "rèn shì",
+    "亚洲": "yǎ zhōu",
     "记得": "jì dé",
     "日期": "rì qí",
     "星期": "xīng qí",
@@ -29,7 +32,7 @@ def load_entries():
 def test_dictionary_is_valid():
     entries = load_entries()
 
-    assert validate_entries(entries, expected_count=504) == []
+    assert validate_entries(entries, expected_count=506) == []
 
 
 def test_dictionary_examples_avoid_generated_double_infinitives():
