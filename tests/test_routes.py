@@ -2472,6 +2472,31 @@ def test_ai_explanation_simplifies_duplicate_traditional_word(monkeypatch):
     assert result["pinyin"] == "xué xí"
 
 
+def test_ai_search_displays_correct_pinyin_for_file_and_its_example(monkeypatch):
+    def fake_request(system_prompt, user_prompt):
+        return {
+            "word": "档案",
+            "traditional": "檔案",
+            "pinyin": "dàng àn",
+            "english": "file",
+            "part_of_speech": "noun",
+            "explanation": "A document or record that is kept for later use.",
+            "examples": [{"text": "这是我的档案。", "translation": "This is my file."}],
+        }, None
+
+    monkeypatch.setattr(mandarin_app, "request_ollama_json", fake_request)
+    monkeypatch.setattr(mandarin_app, "AI_EXPLANATION_CACHE", {})
+    client = mandarin_app.app.test_client()
+
+    for query in ("档案", "檔案"):
+        response = client.get("/api/ai-explanation", query_string={"query": query})
+
+        assert response.status_code == 200
+        result = response.get_json()["result"]
+        assert result["pinyin"] == result["display_pinyin"] == "dǎng àn"
+        assert result["examples"][0]["display_pinyin"] == "zhè shì wǒ de dǎng àn。"
+
+
 def test_ai_explanation_retries_a_low_quality_result(monkeypatch):
     response_payloads = iter([
         {"message": {"content": '{"word":"我是","english":"I am","explanation":"A sentence fragment."}'}},

@@ -127,6 +127,8 @@ PINYIN_PHRASE_OVERRIDES = {
     "認識": "rèn shì",
     "亚洲": "yǎ zhōu",
     "亞洲": "yǎ zhōu",
+    "档案": "dǎng àn",
+    "檔案": "dǎng àn",
     "个": "gè",
     "個": "gè",
     "不记得": "bú jì dé",
